@@ -1,0 +1,627 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+/* ===================================================
+   🌸 RESET & CONFIGURACIÓN BÁSICA
+   =================================================== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; 
+}
+
+/* ===================================================
+   🎨 VARIABLES DE COLOR
+   =================================================== */
+:root {
+  --pinkbaby: #FFD0E5;
+  --pink: #FFB5D5;
+  --pinktext: #FFA4CC;
+  --black: #1E1E1E;
+  --gray: #BDBFBC;
+}
+
+/* ===================================================
+   🌷 CUERPO DE LA PÁGINA (BODY)
+   =================================================== */
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+  min-height: 100vh;
+  position: relative; 
+  overflow-x: hidden;
+  padding: 40px 20px;
+}
+
+/* ===================================================
+   🎀 TEXTOS SUPERIORES Y PERFIL
+   =================================================== */
+
+/* 🌸 Mensaje de Bienvenida */
+.small-title {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--gray);
+  text-align: left;
+  margin: 0;
+  z-index: 10;
+}
+
+/* 🎀 Perfil de Usuario (Esquina superior derecha) */
+.user-profile {
+  position: absolute;
+  top: 40px;
+  right: 60px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  z-index: 10;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+}
+
+.profile-name {
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--black);
+  line-height: 1.2;
+}
+
+.profile-username {
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray);
+  line-height: 1.2;
+  margin-top: 2px;
+  margin-right: 34px;
+}
+
+.profile-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ===================================================
+   🎵 REPRODUCTOR PRINCIPAL (.player)
+   =================================================== */
+.player {
+  width: 100%;
+  max-width: 450px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.title-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.player h1 {
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--pink);
+  text-align: center;
+}
+
+.title-container {
+  position: relative;
+  display: inline-block; 
+}
+
+.lazoNegro {
+  position: absolute;
+  top: -13px; 
+  left: -20px; 
+  width: 35px;
+  pointer-events: none;
+}
+
+/* 💖 Cover / Portada */
+.cover {
+  width: 230px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 25px;
+  margin-bottom: 20px; 
+}
+
+/* 🌷 Título de Canción y Artista */
+.song-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--pinktext);
+  text-align: center;
+}
+
+.artist {
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gray);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* 🎛️ Barra de Progreso */
+.progress-container {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.progress-container span {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--gray);
+}
+
+#progress {
+  flex: 1;
+  height: 9px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: linear-gradient(
+    to right, 
+    var(--pinktext) 0%, 
+    var(--pinktext) var(--progress, 0%), 
+    #eee var(--progress, 0%), 
+    #eee 100%
+  );
+  border-radius: 10px;
+  outline: none;
+} 
+
+#progress::-webkit-slider-thumb {
+  appearance: none;
+  width: 23px;
+  height: 23px;
+  background-color: var(--pinktext);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.controls button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.controls img {
+  width: 50px;
+  opacity: 1; 
+  transition: transform 0.2s ease, filter 0.3s ease;
+}
+
+
+#play img {
+  width: 65px;
+}
+
+
+#shuffle img,
+#repeat img {
+  width: 28px; 
+  opacity: 0.4; 
+  transition: opacity 0.3s ease, transform 0.2s ease, filter 0.3s ease;
+}
+
+#shuffle.active img,
+#repeat.active img {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* ===================================================
+   🎶 SECCIÓN PLAYLIST
+   =================================================== */
+.playlist-section {
+  width: 100%;
+  max-width: 500px;
+  z-index: 5;
+}
+
+/* 🌸 Encabezado de la Playlist & Disco Vinilo */
+.playlist-header {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 20px;
+}
+
+.vinyl-wrapper {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.vinyl-disc {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: spin 10s linear infinite; 
+}
+
+.playlist-title {
+  position: absolute;
+  left: 104px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Poppins', sans-serif;
+  font-size: 45px;
+  font-weight: 900;
+  color: var(--pink); 
+  line-height: 1;
+  white-space: nowrap;
+  z-index: 3;
+  margin: 0;
+}
+
+.lazoRosa {
+  position: absolute;
+  top: 20px;
+  left: -10px;
+  width: 40px;
+  z-index: 2;
+  pointer-events: none; 
+}
+
+/* 🎵 Lista de Canciones */
+.playlist-tracks {
+  margin-top: 35px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 🌸 Tarjeta y Fila de Canción */
+.track-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.track-number {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 750;
+  color: var(--black);
+  width: 20px;
+  text-align: center;
+}
+
+.track-card {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: #fdf0f5;
+  border-radius: 20px;
+  padding: 10px 18px;
+}
+
+.track-cover {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.track-details {
+  flex-grow: 1;
+}
+
+.track-details .track-name {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin-bottom: 3px;
+}
+
+.track-details .track-artist {
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pink);
+}
+
+.track-duration {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+/* 🌷 Barra de Scroll de la Playlist */
+.playlist-tracks::-webkit-scrollbar {
+  width: 7px;
+}
+
+.playlist-tracks::-webkit-scrollbar-track {
+  background: transparent; 
+}
+
+.playlist-tracks::-webkit-scrollbar-thumb {
+  background-color: #ffc2df;
+  border-radius: 10px;
+}
+
+/* ===================================================
+   🎨 BARRAS DECORATIVAS
+   =================================================== */
+
+.decor-bars {
+  position: fixed; 
+  bottom: 30px;    
+  left: -20px;     
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; 
+  gap: 14px;       
+  z-index: 1;
+}
+
+.decor-bars .bar {
+  display: block;
+  height: 32px;    
+  border-radius: 0 50px 50px 0; 
+}
+
+.decor-bars .bar.pink {
+  width: 320px;    
+  background-color: var(--pinkbaby); 
+}
+
+.decor-bars .bar.gray {
+  width: 180px;    
+  background-color: var(--black); 
+}
+
+.decor-bars-top {
+  position: fixed;
+  top: -10px;
+  left: 38%;
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  z-index: 1;
+}
+
+.decor-bars-top .bar {
+  display: block;
+  width: 32px;
+  border-radius: 0 0 50px 50px;
+}
+
+.decor-bars-top .bar.pink {
+  height: 150px;
+  background-color: var(--pinkbaby);
+}
+
+.decor-bars-top .bar.black {
+  height: 240px;
+  background-color: var(--black);
+}
+
+
+/* ===================================================
+   💻 LAPTOPS 
+   =================================================== */
+@media (min-width: 1024px) {
+  body {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 100px;
+    height: 100vh;
+    overflow: hidden;
+    padding: 0 40px;
+  }
+
+  .player {
+    max-width: 420px;
+    width: 100%;
+    transform: translateX(-80px);
+  }
+
+  @media (max-height: 800px) {
+    .cover {
+      width: 180px;
+    }
+    .player h1 {
+      font-size: 32px;
+    }
+    .controls img {
+      width: 48px;
+    }
+    .playlist-tracks {
+      max-height: 280px;
+    }
+    .decor-bars-top .bar.black {
+      height: 180px;
+    }
+    .decor-bars-top .bar.pink {
+      height: 120px;
+    }
+  }
+}
+
+/* ===================================================
+   🖥️ MONITORES DE ESCRITORIO GRANDES
+   (PANTALLAS > 1600px DE ANCHO Y > 900px DE ALTO)
+   =================================================== */
+@media (min-width: 1601px) and (min-height: 901px) {
+  body {
+    gap: 140px;
+  }
+  
+  .player {
+    transform: translateX(-180px) !important;
+  }
+} 
+
+/* ===================================================
+   📱 TABLETS Y CELULARES 
+   =================================================== */
+@media (max-width: 1023px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 25px; 
+    padding-bottom: 60px;
+    overflow-y: auto;
+  }
+
+  
+  .small-title {
+    position: static;
+    order: 1;
+    align-self: flex-start; 
+    width: auto;
+    text-align: left;
+    margin-left: 20px;
+    margin-bottom: 12px; 
+    font-size: 13px;
+  }
+
+  .user-profile {
+    position: static;
+    order: 2;
+    align-self: flex-end; 
+    margin-right: 20px;
+    margin-bottom: 25px; 
+  }
+
+  .profile-avatar {
+    width: 45px;
+    height: 45px;
+  }
+
+  .profile-name {
+    font-size: 13px;
+  }
+
+  .profile-username {
+    font-size: 11px;
+    margin-right: 0;
+  }
+
+
+  .player {
+    order: 3;
+    margin-top: 10px;
+    margin-bottom: 70px; 
+  }
+
+  
+  .playlist-section {
+    order: 4;
+  }
+}
+
+@media (max-width: 768px){
+
+  .decor-bars .bar.pink{
+      width: 180px;
+      height: 22px;
+  }
+
+  .decor-bars .bar.gray{
+      width: 120px;
+      height: 22px;
+  }
+
+  .decor-bars-top .bar.pink{
+      height: 90px;
+  }
+
+  .decor-bars-top .bar.black{
+      height: 140px;
+  }
+
+}
+
+.user-profile{
+    top: 15px;
+    right: 15px;
+}
+
+.profile-avatar{
+    width:50px;
+    height:50px;
+}
+
+
+@media (max-width: 1023px), (orientation: portrait) {
+  .decor-bars,
+  .decor-bars-top {
+    display: none !important;
+  }
+}
+
+/* ===================================================
+   ✨ ANIMACIONES
+   =================================================== */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

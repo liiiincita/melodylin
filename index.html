@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- 🌸 Configuración Básica -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Melodylin</title>
+  <link rel="icon" type="img/kirby.png" href="img/kirby.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 🎀 Bienvenida  -->
+  <p class="small-title">
+    I hope you enjoy my playlist! ദ്ദി˶˃ ᵕ ˂ )✧
+  </p>
+
+  <!-- 🎵 Contenedor Principal: Reproductor de Música -->
+  <section class="player">
+
+    <!-- 🌸 Encabezado del Reproductor -->
+    <div class="title-wrapper">
+      <div class="title-container">
+        <img src="img/lazoNegro.png" class="lazoNegro" alt="Lazo negro decorativo">
+        <h1>Listening now</h1>
+      </div>
+    </div>
+
+    <!-- 💖 Portada e Información de la Canción -->
+    <img id="cover" class="cover" src="img/esspreso.png" alt="Portada de la canción">
+
+    <h3 class="song-title">Espresso</h3>
+    <p class="artist">Sabrina Carpenter</p>
+
+    <!-- 🌷 Barra de Progreso -->
+    <div class="progress-container">
+      <span id="current-time">0:00</span>
+      <input type="range" id="progress" value="0" min="0" max="100">
+      <span id="duration">0:00</span>
+    </div>
+
+    <!-- 🎛️ Controles -->
+    <div class="controls">
+      <button id="shuffle" title="Aleatorio">
+        <img src="img/aleatorio.png" alt="Aleatorio">
+      </button>
+
+      <button id="prev" title="Anterior">
+        <img src="img/atras.png" alt="Anterior">
+      </button>
+
+      <button id="play" title="Reproducir">
+        <img src="img/play.png" alt="Reproducir">
+      </button>
+
+      <button id="next" title="Siguiente">
+        <img src="img/siguiente.png" alt="Siguiente">
+      </button>
+
+      <button id="repeat" title="Repetir">
+        <img src="img/repetir.png" alt="Repetir">
+      </button>
+    </div>
+  </section>
+
+  <!-- 🎧 Audio -->
+  <audio id="audio"></audio>
+
+  <!-- 🎨 Barras decorativas -->
+  <div class="decor-bars">
+    <span class="bar pink"></span>
+    <span class="bar gray"></span>
+  </div>
+
+  <div class="decor-bars-top">
+    <span class="bar pink"></span>
+    <span class="bar black"></span>
+  </div>
+
+  <!-- 🎶 Playlist -->
+  <section class="playlist-section">
+
+    <div class="playlist-header">
+      <div class="vinyl-wrapper">
+        <img src="img/disco.png" class="vinyl-disc" alt="Disco">
+      </div>
+
+      <img src="img/lazoRosa.png" class="lazoRosa" alt="Lazo rosa">
+      <h2 class="playlist-title">Playlist</h2>
+    </div>
+
+    <div class="playlist-tracks">
+      
+    </div>
+
+  </section>
+
+  <!-- 🎀 Perfil -->
+  <aside class="user-profile">
+    <div class="profile-info">
+      <span class="profile-name">Aislin Brizeth</span>
+      <span class="profile-username">@liiiiincita</span>
+    </div>
+
+    <img src="img/perfil.png" class="profile-avatar" alt="Foto de perfil">
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
